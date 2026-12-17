@@ -299,11 +299,11 @@
                 i= 0: Initializes an index counter to keep track of which slot in our storage arrays (NaVec, NbVec) we are currently writing to.<br> 
                 for ti in tVec: Starts a loop that will run once for every single timestamp stored in tVec.<br> 
                 NaVec[i] = Na & NbVec[i] = Nb: Saves the current population values of A and B into our data logs at the current index position i.<br> 
-                Na = Na- (Na/Ta)*dt Calculates the new population of Parent A for the next time step using the differential equation dNA/dt = -NA\tauA. In code, it reads: New A = Old A minus the amount that decayed during this interval. <br> 
+                Na = Na- (Na/Ta)*dt Calculates the new population of Parent A for the next time step using the differential equation dNa/dt = -Na/Ta. In code, it reads: New A = Old A minus the amount that decayed during this interval. <br> 
                 Nb = Nb + ((Na/Ta) - (Nb/Tb))*dt Calculates the new population of Daughter B. Its change depends on two things: it gains whatever Parent A just lost (Na/Ta), and simultaneously loses its own atoms as it decays into a granddaughter isotope (Nb/Tb). <br> 
                 i+=1:  Increments our index counter by 1 so that the next iteration of the loop saves its data into the very next slot of the arrays.<br> 
                 CELL 3: <br> 
-                rcParams['mattext.default']= 'regular':  Configures Matplotlib's math text rendering so that any LaTeX equations used in titles or labels match the regular font style of the graph rather than looking italicized.<br> 
+                rcParams['mathtext.default']= 'regular':  Configures Matplotlib's math text rendering so that any LaTeX equations used in titles or labels match the regular font style of the graph rather than looking italicized.<br> 
                 la=r'$\tau_{\mathrm{Parent}}$ = ' + str(Ta) &<br> lb=r'$\tau_{\mathrm{Daughter}}$ = ' + str(Tb):  Dynamically creates string labels for the graph legend. The r'$...$' structure allows Python to render raw LaTeX notation . It appends the lifetime values (1.0 and 2.0) to the labels.<br></p>
                 <img src="Screenshot 2026-02-08 234838.png" alt="Data Visualization" class="box-image">
             </div>
